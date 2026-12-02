@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maria Kayrouz Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: soft, warm, confident — a student actuary introducing herself
+   IDEA: a probability curve drawn in pastel: risk measured gently, a future planned
+   PICTURE: large hero curve with shaded tail and a headshot medallion resting on it
+   COLOUR and TYPE: blush pink, lavender and white with plum ink; Archivo + Inter
+   LAYOUT: light sticky nav, gradient hero with name + contacts, white and blush bands */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1c1524);--ink:light-dark(#2f2442,#f3eaf8);--soft:light-dark(#6e6283,#c3b5d3);
+--deep:light-dark(#8a5cc2,#c9a6f2);--acc:light-dark(#d9609b,#f4a3c8);--tint:light-dark(#fcf3f8,#241b2e);
+--line:light-dark(#efdff0,#3a2d48);--card:light-dark(#ffffff,#241b2e);
+--hero:light-dark(linear-gradient(140deg,#fde3ef 0%,#efe4fc 52%,#e2eeff 100%),linear-gradient(140deg,#3a2140 0%,#2a2045 55%,#1f2a44 100%));
+--glass:light-dark(#ffffffb8,#ffffff14);--btn:light-dark(#8a5cc2,#c9a6f2);--btnink:light-dark(#ffffff,#1c1524)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:10px;color:var(--ink)}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 14px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.tint{background:var(--tint)}
+.lead{font-size:17px;color:var(--soft);max-width:62ch;margin-bottom:28px}
+.prose{max-width:70ch}
+.prose p{font-size:16.5px}
+.prose h3{color:var(--deep)}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--acc);margin-bottom:8px}
+.scroll{overflow-x:auto}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+.logo{font:800 18px Archivo,sans-serif;text-decoration:none;flex:none;color:var(--ink)}
+.logo b{color:var(--acc)}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.links a{flex:none;text-decoration:none;font-size:14px;font-weight:500;padding:10px 12px;border-radius:999px;color:var(--soft);min-height:44px;display:flex;align-items:center;transition:background .2s,color .2s}
+.links a:hover,.links a:focus-visible{background:var(--tint);color:var(--deep);outline:none}
+/* hero */
+.hero{background:var(--hero);padding:clamp(40px,7vw,96px) max(5vw,16px) clamp(40px,6vw,80px);overflow:hidden;position:relative}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none}
+.hero::before{width:380px;height:380px;background:light-dark(#ffc6df,#6b2f5a);top:-120px;left:-80px}
+.hero::after{width:420px;height:420px;background:light-dark(#d9c8ff,#3d2f78);bottom:-160px;right:10%}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative;z-index:1}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.rise.d2{animation-delay:.12s}.rise.d3{animation-delay:.24s}.rise.d4{animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hello{font-size:17px;color:var(--acc);font-weight:600;margin-bottom:6px}
+.hero h1{font-size:clamp(46px,7.4vw,88px);font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.hero .role{font:600 clamp(17px,2vw,21px) Inter,sans-serif;color:var(--deep);margin:14px 0 16px}
+.hero p{color:var(--soft);font-size:17px;max-width:46ch}
+.clist{display:grid;gap:10px;margin:24px 0 26px;max-width:470px}
+.cl{display:flex;align-items:center;gap:14px;background:var(--glass);border:1px solid light-dark(#ffffff,#ffffff22);border-radius:16px;padding:10px 16px 10px 10px;text-decoration:none;min-height:56px;box-shadow:0 10px 26px -18px #8a5cc288;transition:transform .2s,box-shadow .2s}
+a.cl:hover,a.cl:focus-visible{transform:translateY(-2px);box-shadow:0 14px 30px -16px #8a5cc2aa;outline:none}
+.cl .ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:light-dark(#f6e6f6,#3a2d48);color:var(--deep)}
+.cl .ic svg{width:19px;height:19px}
+.cl small{display:block;font-size:13px;color:var(--soft);line-height:1.2}
+.cl span{font-weight:600;font-size:15px;overflow-wrap:anywhere;line-height:1.3}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.p{background:var(--btn);color:var(--btnink)}.btn.s{border:1.5px solid var(--deep);color:var(--deep)}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.fig{position:relative;aspect-ratio:1.15;max-height:500px;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .grid-l{stroke:light-dark(#ffffffcc,#ffffff18)}
+.fig .cv-line{stroke:var(--deep)}
+.fig .lbl{fill:var(--acc)}.fig .lbl2{fill:var(--soft)}
+.fig .ring{fill:light-dark(#ffffff99,#ffffff1a)}.fig .disc{fill:light-dark(#f3e8fb,#2f2442);stroke:light-dark(#ffffff,#c9a6f2)}
+.fig .person{fill:light-dark(#d8c2f0,#5b4680)}
+/* cards / grids */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 14px 34px -28px #8a5cc266}
+.card h3{color:var(--deep)}
+.card p:last-child{margin:0}
+.quote{border-left:4px solid var(--acc);padding:4px 0 4px 22px;font-size:18px;max-width:68ch}
+/* cv */
+.cvrow{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.cvrow .when{font-weight:600;color:var(--acc);font-size:15px}
+.cvrow ul{margin:8px 0 0;padding-left:20px}.cvrow li{margin-bottom:4px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font:700 14px Archivo,sans-serif;color:var(--deep);padding:10px 14px;border-bottom:2px solid var(--acc)}
+td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plan .card{border-top:6px solid #f4a3c8}
+.plan .card:nth-child(2){border-top-color:#c9a6f2}.plan .card:nth-child(3){border-top-color:#9cc3f5}
+.plan .when{font:800 26px Archivo,sans-serif;margin-bottom:4px;color:var(--deep)}
+.plan ul{padding-left:18px;margin:12px 0 0}.plan li{margin-bottom:6px}
+/* letter */
+.letter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(24px,5vw,56px);max-width:800px;box-shadow:0 20px 44px -28px #8a5cc277}
+.letter .meta{color:var(--soft);font-size:15px;margin-bottom:22px}
+/* coursework */
+.work{display:flex;flex-direction:column;gap:10px}
+.thumb{aspect-ratio:16/10;border-radius:14px;background:light-dark(linear-gradient(140deg,#fde3ef,#efe4fc),#2f2442);border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--soft);font-size:14px;text-align:center;padding:12px}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.vid{max-width:860px;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 24px 50px -28px #8a5cc2aa;border:6px solid var(--card)}
+.vid video{display:block;width:100%;aspect-ratio:720/404;background:#000}
+button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;transition:transform .2s,box-shadow .2s}
+button.card:hover,button.card:focus-visible{transform:translateY(-3px);box-shadow:0 20px 40px -24px #8a5cc2aa;outline:none;border-color:var(--deep)}
+.kind{font-size:13px;font-weight:600;color:var(--acc)}
+.more{margin-top:auto;font-weight:600;color:var(--deep);font-size:15px}
+.thumb.img{padding:0;border-style:solid;overflow:hidden}.thumb.img img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.doc{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;text-align:left;padding:18px;border-style:solid}
+.thumb.doc b{font:800 19px Archivo,sans-serif;color:var(--ink)}.thumb.doc em{font-style:normal;font-size:13px;color:var(--acc);font-weight:600}
+.thumb.mini{display:flex;align-items:flex-end;gap:10px;padding:16px 20px 12px;border-style:solid}
+.thumb.mini span{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.thumb.mini i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(#f4a3c8,#c9a6f2)}
+.thumb.mini b{font-size:13px;color:var(--soft)}
+dialog{width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 40px 80px -30px #2f244299}
+dialog::backdrop{background:#2f244266;backdrop-filter:blur(4px)}
+.dhead{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 24px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+.dhead h3{color:var(--deep);font-size:22px}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--tint);color:var(--ink);font-size:24px;cursor:pointer}
+.x:focus-visible,.nb:focus-visible{outline:3px solid var(--acc)}
+.dbody{padding:20px 24px 28px;max-width:none}
+.dbody h4{font:700 17px Archivo,sans-serif;color:var(--deep);margin:22px 0 8px}
+.kv td:first-child{width:30%}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;border-radius:14px;scrollbar-width:none}
+.deck img{flex:0 0 100%;width:100%;scroll-snap-align:center;border-radius:14px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:contain;background:#fff}
+.deckbar{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:12px;font-weight:600;color:var(--soft)}
+.nb{width:44px;height:44px;border-radius:50%;border:0;background:var(--btn);color:var(--btnink);font-size:24px;cursor:pointer}
+.b5{margin:14px 0}.b5 p{font-size:15px;color:var(--soft);margin:6px 0 0}
+.b5h{display:flex;justify-content:space-between;gap:12px}.b5h span{font-weight:600;color:var(--deep);white-space:nowrap}
+.meter{height:12px;border-radius:99px;background:var(--tint);border:1px solid var(--line);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f4a3c8,#c9a6f2)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.two img{width:100%;border-radius:14px;border:1px solid var(--line);background:#fff}
+@media(max-width:600px){.kv td{padding-inline-start:0!important}.kv td::before{display:none}.kv td:first-child{color:var(--deep)}.two{grid-template-columns:minmax(0,1fr)}.dhead,.dbody{padding-inline:16px}.kv td:first-child{width:auto}}
+.linkbtn{font:inherit;font-weight:600;color:var(--deep);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
+.vid{position:relative}
+.vcover{position:absolute;inset:0;border:0;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;cursor:pointer;font:inherit}
+.vplay{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f4a3c8,#c9a6f2);color:#2f2442;transition:transform .2s;box-shadow:0 0 0 10px #ffffff14}
+.vplay svg{width:34px;height:34px;margin-left:4px}
+.vcover:hover .vplay,.vcover:focus-visible .vplay{transform:scale(1.08)}
+.vcover:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.vtxt{font-weight:600;font-size:16px;color:#e9e1f2}
+.vcover[hidden]{display:none}
+/* contact */
+.contact{background:var(--hero)}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px}
+footer{background:var(--tint);color:var(--soft);font-size:14px;padding:22px max(5vw,16px);border-top:1px solid var(--line)}
+@media(max-width:900px){.g3,.plan,.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.fig{max-height:320px}.g2,.g3,.plan,.cgrid{grid-template-columns:minmax(0,1fr)}.cvrow{grid-template-columns:minmax(0,1fr);gap:4px}.logo span{display:none}}
+@media(max-width:600px){table{font-size:14px}td:first-child{white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft);font-weight:600}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#home">M<b>K</b> <span>Maria Kayrouz</span></a>
+    <div class="links">
+      <a href="#about">About</a><a href="#video">Video resume</a><a href="#cv">CV</a><a href="#skills">Skills</a><a href="#reflection">Reflection</a><a href="#plan">Development plan</a><a href="#letter">Cover letter</a><a href="#coursework">Coursework</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <div class="hello rise">Hello, I'm</div>
+      <h1 class="rise d2">Maria Kayrouz</h1>
+      <div class="role rise d2">Actuarial Science student · Notre Dame University – Louaize · GPA 3.78</div>
+      <div class="clist rise d3">
+        <a class="cl" href="mailto:maria.kayrouz2007@gmail.com"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></div><div><small>Email</small><span>maria.kayrouz2007@gmail.com</span></div></a>
+        <a class="cl" href="tel:+96170063883"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><div><small>Phone</small><span>+961 70 063 883</span></div></a>
+        <a class="cl" href="https://www.linkedin.com/in/mariakayrouz/" target="_blank" rel="noopener"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5M3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4z"/></svg></div><div><small>LinkedIn</small><span>linkedin.com/in/mariakayrouz</span></div></a>
+      </div>
+      <div class="btns rise d4"><a class="btn p" href="#cv">View my CV</a><a class="btn s" href="#about">About me</a></div>
+    </div>
+    <div class="fig rise d3" aria-label="Headshot of Maria Kayrouz on a probability density curve">
+      <svg viewBox="0 0 560 490" role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b993ea" stop-opacity=".55"/><stop offset="1" stop-color="#b993ea" stop-opacity=".04"/></linearGradient>
+          <linearGradient id="tail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f28dbd"/><stop offset="1" stop-color="#f28dbd" stop-opacity=".2"/></linearGradient>
+          <clipPath id="ph"><circle cx="0" cy="0" r="122"/></clipPath>
+        </defs>
+        <g class="grid-l">
+          <line x1="20" y1="470" x2="540" y2="470"/><line x1="20" y1="370" x2="540" y2="370"/><line x1="20" y1="270" x2="540" y2="270"/><line x1="20" y1="170" x2="540" y2="170"/>
+        </g>
+        <path id="curve" fill="url(#area)"/>
+        <path id="tailp" fill="url(#tail)"/>
+        <path id="line" class="cv-line" fill="none" stroke-width="3"/>
+        <line id="var" stroke="#e776ac" stroke-width="2" stroke-dasharray="6 6"/>
+        <text id="varl" class="lbl" font-family="Inter" font-size="15" font-weight="600">95th percentile</text>
+        <g transform="translate(262 175)">
+          <circle r="138" class="ring"/>
+          <circle r="125" class="disc" stroke-width="4"/>
+          <g clip-path="url(#ph)"><image href="media/headshot.jpg" x="-122" y="-122" width="244" height="244" preserveAspectRatio="xMidYMid slice"/></g>
+          
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="about">
+  <div class="wrap">
+    <span class="tag">About me</span>
+    <h2>Who I am and where I'm headed</h2>
+    <p class="lead">A career summary, my goals and the professional philosophy that guides how I work.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Career summary</h3>
+        <p style="margin-top:10px">I am an Actuarial Science student at Notre Dame University – Louaize with a cumulative GPA of 3.78/4.00 and a strong foundation in calculus, linear algebra, probability, statistics and financial mathematics. Through my summer role at YellowPOS, I gained hands-on experience entering, organising and validating product data with a high standard of accuracy. Four years of tutoring mathematics have taught me to explain technical ideas clearly and adapt to each learner. I combine analytical precision with patient, clear communication, and I am fluent in Arabic and English with advanced French.</p>
+      </div>
+      <div class="card">
+        <h3>Career goals</h3>
+        <p style="margin-top:10px">In the short term, I aim to graduate with high distinction, pass my first Society of Actuaries exams (FM, then P), strengthen my Excel and Python skills, and secure an internship in actuarial, insurance or financial analysis work. I want to develop practical experience in pricing, reserving and experience studies, and learn how actuarial models support real business decisions. In the long term, I want to build an international career that makes me financially independent, earning the Associate (ASA) and then the Fellow (FSA) designation and helping individuals and organisations understand and manage financial risk with confidence.</p>
+      </div>
+    </div>
+    <div style="margin-top:36px">
+      <h3 style="margin-bottom:14px">Professional philosophy</h3>
+      <div class="quote prose">
+        <p>I chose actuarial science because I believe that numbers, used carefully, help people make better decisions about their future. My work is guided by integrity, accuracy and responsibility: the figures I produce may shape a premium, a reserve or a family's financial security, so I treat every calculation and every data point with care. I value honesty, especially when results are uncertain or unwelcome, and I believe teamwork and clear communication matter as much as technical skill, because an analysis is only useful when others can understand and trust it.</p>
+        <p>I approach each task methodically: I check my work, question my assumptions and ask for help when I need it. I see challenges and mistakes as chances to learn, and I stay calm and solution-focused under pressure. I am committed to continuous learning, both through the actuarial exams and through new tools such as Python and data analytics.</p>
+        <p style="margin:0">My goal is to become a credentialed actuary who builds reliable models, explains them clearly, and helps people and businesses face uncertainty with confidence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="video">
+  <div class="wrap">
+    <span class="tag">Video resume</span>
+    <h2>Meet me in one minute</h2>
+    <p class="lead">A short introduction to who I am, why I chose actuarial science and what I can bring to a team.</p>
+    <div class="vid"><video id="vr" controls playsinline preload="none"><source src="media/video-resume.mp4" type="video/mp4">Your browser can't play this video.</video><button type="button" class="vcover" id="vcover" aria-label="Play video resume"><span class="vplay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="vtxt">Watch my video resume · 1:06</span></button></div>
+  </div>
+</section>
+
+<section class="band" id="cv">
+  <div class="wrap">
+    <span class="tag">Curriculum vitae</span>
+    <h2>CV</h2>
+    <p class="lead">Seeking internship opportunities in actuarial, insurance or financial analysis roles while working toward professional actuarial qualifications.</p>
+
+    <h3 style="margin:8px 0 6px">Education</h3>
+    <div class="cvrow"><div class="when">Expected 2029</div><div><strong>Bachelor of Science in Actuarial Science</strong><br>Notre Dame University – Louaize (NDU), Lebanon<ul><li>Cumulative GPA: 3.78/4.00</li><li>Relevant coursework: Calculus, Linear Algebra, Probability, Statistics, Financial Mathematics</li></ul></div></div>
+    <div class="cvrow"><div class="when">2025</div><div><strong>French Baccalaureate – Mention Très Bien</strong><br>Antonine International School, Lebanon</div></div>
+
+    <h3 style="margin:30px 0 6px">Work experience</h3>
+    <div class="cvrow"><div class="when">Summer 2026</div><div><strong>Data Entry Assistant</strong> · YellowPOS, Lebanon<ul><li>Entered, updated and maintained data for 100 products with a high standard of accuracy.</li><li>Organised product records and checked data for consistency.</li><li>Supported day-to-day administrative and data management operations.</li></ul></div></div>
+    <div class="cvrow"><div class="when">2022 – 2026</div><div><strong>Volunteer Mathematics Tutor</strong> · Independent, Lebanon<ul><li>Tutored 5 students (family members and peers) in mathematics over 4 years, explaining concepts and preparing them for exams.</li><li>Adapted explanations and practice exercises to each student's level.</li></ul></div></div>
+    <div class="cvrow"><div class="when">2025</div><div><strong>Event Usher and Volunteer</strong> · TEDx AIS, Antonine International School<ul><li>Worked in a team of 5 volunteers to support operations for a TEDx event.</li><li>Welcomed and seated 25 attendees, ensuring a smooth experience for guests.</li></ul></div></div>
+
+    <h3 style="margin:30px 0 6px">Certifications</h3>
+    <div class="cvrow"><div class="when">LinkedIn Learning</div><div><ul style="margin:0"><li>Asset Classes and Financial Market Fundamentals</li><li>Organizational Culture (completed October 2026) · <button type="button" class="linkbtn" data-open="m-cert">View certificate</button></li><li>Igniting Emotional Engagement</li></ul></div></div>
+
+    <h3 style="margin:30px 0 6px">Languages</h3>
+    <div class="cvrow"><div class="when">Spoken and written</div><div>Arabic (fluent) · English (fluent) · French (advanced)</div></div>
+  </div>
+</section>
+
+<section class="band tint" id="skills">
+  <div class="wrap">
+    <span class="tag">Skills</span>
+    <h2>What I can do, and how I built it</h2>
+    <p class="lead">Each skill below is linked to where I developed it and how I have applied it.</p>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Skill</th><th>How I developed it</th><th>How I applied it</th></tr></thead>
+      <tbody>
+        <tr><td>Probability and statistics</td><td>NDU coursework in Probability and Statistics; the foundation of the SOA Exam P syllabus.</td><td>Solving problems on random variables and distributions, the basis for modelling claims, mortality and risk.</td></tr>
+        <tr><td>Financial mathematics</td><td>NDU Financial Mathematics course and the LinkedIn Learning certificate in asset classes and financial markets.</td><td>Calculating present values, annuities and loan schedules: the time-value-of-money tools used in pricing and reserving.</td></tr>
+        <tr><td>Calculus and linear algebra</td><td>NDU coursework and a French Baccalaureate earned with Mention Très Bien.</td><td>Working with continuous models and matrices, and tutoring these topics to other students.</td></tr>
+        <tr><td>Data management and validation</td><td>Summer 2026 role at YellowPOS.</td><td>Maintained records for 100 products and checked them for consistency, the same care that clean actuarial data requires.</td></tr>
+        <tr><td>Microsoft Excel</td><td>Coursework and daily use at YellowPOS.</td><td>Organising, sorting and checking product data; building simple calculations for coursework.</td></tr>
+        <tr><td>Python</td><td>Self-study alongside my degree.</td><td>Writing short scripts for calculations; I plan to use it for data analysis and simple actuarial models.</td></tr>
+        <tr><td>Communication</td><td>Four years of volunteer maths tutoring; university presentations and written work.</td><td>Explaining technical ideas in plain language and adapting them to each listener, as actuaries do with managers and clients.</td></tr>
+        <tr><td>Teamwork and service</td><td>TEDx AIS volunteer team; YellowPOS office operations.</td><td>Coordinated with 4 other volunteers to seat 25 guests smoothly; supported colleagues with daily admin.</td></tr>
+        <tr><td>Problem-solving and organisation</td><td>Balancing university, work and tutoring.</td><td>Planning tutoring sessions around exam dates and keeping product records accurate under deadlines.</td></tr>
+        <tr><td>Languages</td><td>Trilingual upbringing and schooling in Lebanon.</td><td>Working and studying comfortably in Arabic, English and French.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="reflection">
+  <div class="wrap">
+    <span class="tag">Work-based learning</span>
+    <h2>Self-reflection: how work shaped my path</h2>
+    <p class="lead">How my work experiences have developed my skills and confirmed my choice of an actuarial career.</p>
+    <div class="prose">
+      <p>When I chose to study Actuarial Science at Notre Dame University – Louaize, I knew I loved mathematics, but I did not yet know what working with numbers every day would really feel like. My work experiences so far have been small in scale, but each one has taught me something specific about the kind of professional I want to become and has made me more confident that the actuarial path is the right one for me.</p>
+
+      <h3 style="margin:28px 0 10px">Learning the value of accurate data at YellowPOS</h3>
+      <p>In the summer of 2026, I worked at YellowPOS, where I entered, updated and maintained data for 100 products. At first the task seemed simple, but I quickly learned how much depends on accuracy. A single wrong price, code or quantity could cause problems later in sales reports or stock counts. I developed the habit of checking each record against its source, looking for inconsistencies, and organising information so that others could find and trust it.</p>
+      <p>This experience changed how I see my future profession. In my reading about actuarial work, I learned that actuaries spend a large part of their time analysing and validating data before they ever build a model, because every premium, reserve or experience study is only as reliable as the data behind it. At YellowPOS I saw this principle in practice: careful, consistent data is not a boring detail, it is the foundation of every good decision. The role strengthened my attention to detail, my organisational skills and my comfort with Microsoft Excel, and it showed me that I enjoy the patient, precise side of analytical work.</p>
+      <p>Working in an office also taught me professional habits that a classroom cannot fully teach: following procedures, meeting deadlines, asking questions when something is unclear, and supporting colleagues with day-to-day administrative tasks. I learned that being reliable is a skill in itself.</p>
+
+      <h3 style="margin:28px 0 10px">Learning to explain through tutoring</h3>
+      <p>From 2022 to 2026, I tutored five students, family members and peers, in mathematics. Each student struggled with different topics and learned in a different way, so I had to adapt my explanations and design practice exercises for each level. Sometimes I had to find three or four ways to explain the same idea before it made sense.</p>
+      <p>Tutoring developed my communication skills more than any other experience. It taught me that understanding a concept is not the same as being able to explain it. This matters greatly for an actuary: results must be presented to managers, accountants and clients who are not mathematicians, and recommendations are only useful if people understand and trust them. Tutoring also confirmed that I enjoy helping others make sense of numbers, which is a large part of what actuaries do.</p>
+
+      <h3 style="margin:28px 0 10px">Teamwork at TEDx AIS</h3>
+      <p>In 2025, I volunteered as an usher at the TEDx event at Antonine International School. I worked in a team of five volunteers and helped welcome and seat 25 attendees. The event required coordination, punctuality and calm communication, especially when plans changed at the last minute. This experience showed me how much any project depends on a team in which each person does their part well. Actuarial work is collaborative too: actuaries partner with accounting, finance and operations teams, and I now understand how important reliability and good interpersonal skills are in that setting.</p>
+
+      <h3 style="margin:28px 0 10px">Observing communication in a real workplace</h3>
+      <p>For my ENL 231 course, I spent an hour observing the staff at Not Only Coffee, a busy café. I watched a cashier, a barista, a server and a sandwich maker work as one team: the cashier repeated each order back to the customer to avoid mistakes, passed drink requests to the barista, and colleagues stepped in to help each other when several customers arrived at once. Even during a rush, they stayed calm and polite.</p>
+      <p>Although a café is very different from an insurance company, this observation taught me something I will carry into my career: good results depend on clear handovers and confirming information before acting on it. Repeating an order is the same habit as double-checking a data record or an assumption before it goes into a model. It also showed me how much a positive, cooperative atmosphere affects the way people work.</p>
+
+      <h3 style="margin:28px 0 10px">Exploring the profession</h3>
+      <p>Alongside these experiences, I have been researching what entry-level actuarial roles require. Reading job postings, such as Penn Mutual's Actuarial Analyst position, showed me the responsibilities I can expect: performing calculations for product development, reserving and experience studies; analysing data and assumptions; preparing reports for management; and improving processes, increasingly with technology and AI-enabled tools. These postings also made the path concrete: a degree in actuarial science or mathematics, at least one exam toward the ASA, and a commitment to the FSA. This research directly shaped my development plan.</p>
+
+      <h3 style="margin:28px 0 10px">How these experiences shaped my career choice</h3>
+      <p>Together, these experiences confirmed my decision to become an actuary. YellowPOS showed me that I enjoy precise, data-focused work; tutoring showed me that I can communicate technical ideas clearly; TEDx showed me how to contribute to a team; and my workplace observation showed me how clear communication keeps work accurate under pressure. I also recognised areas to grow: I need stronger programming skills, deeper knowledge of insurance products, and direct experience in an actuarial or financial setting. That is why my next steps are to prepare for SOA Exams FM and P, build my Python and Excel skills, and seek an internship where I can apply what I have learned to real actuarial problems.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="plan">
+  <div class="wrap">
+    <span class="tag">Professional development plan</span>
+    <h2>My roadmap to becoming an actuary</h2>
+    <p class="lead">Concrete goals for my studies, exams, skills and experience, from now until I am fully credentialed.</p>
+    <div class="plan">
+      <div class="card"><div class="when">2026 – 2027</div><strong>Short term: build the foundation</strong>
+        <ul><li>Create a clean, targeted CV and keep my LinkedIn up to date</li><li>Join at least one university or actuarial club this year</li><li>Study daily and stay focused to graduate with high distinction</li><li>Build confidence in oral presentations</li><li>Pass SOA Exam FM in summer 2027, using MAT206, ACS375 and online practice</li></ul></div>
+      <div class="card"><div class="when">2027 – 2029</div><strong>Medium term: gain experience</strong>
+        <ul><li>Pass SOA Exam P in summer 2028, using MAT325, ACS300 and online problems</li><li>Secure multiple internships before graduation through the career center, networking events and LinkedIn</li><li>Strengthen Excel and Python for data analysis</li><li>Complete VEE coursework: ECN211, ECN212, ACO201, BAF311, BAF312 and STA315</li><li>Graduate with a B.S. in Actuarial Science in 2029</li></ul></div>
+      <div class="card"><div class="when">2029 and beyond</div><strong>Long term: an international career</strong>
+        <ul><li>Validate VEE credits and complete the remaining SOA requirements</li><li>Start as an Actuarial Analyst, open to roles abroad</li><li>Progress to the ASA, then the FSA designation</li><li>Build a career that lets me work internationally and become financially independent</li></ul></div>
+    </div>
+    <p class="note">Based on my ENL 231 Assignment 1.8, My Professional Development Plan. The full worksheet is in Coursework.</p>
+  </div>
+</section>
+
+<section class="band" id="letter">
+  <div class="wrap">
+    <span class="tag">Sample cover letter</span>
+    <h2>Cover letter</h2>
+    <p class="lead">Written for Penn Mutual's remote Actuarial Analyst opening.</p>
+    <article class="letter prose">
+      <div class="meta">Maria Kayrouz · Keserwan, Lebanon · maria.kayrouz2007@gmail.com · +961 70 063 883<br>December 2, 2026</div>
+      <p>Hiring Team<br>Penn Mutual Life Insurance Company</p>
+      <p>Dear Hiring Team,</p>
+      <p>I am writing to express my strong interest in actuarial opportunities at Penn Mutual, including your Actuarial Analyst role. I am an Actuarial Science student at Notre Dame University – Louaize with a cumulative GPA of 3.78/4.00, and I am committed to pursuing the FSA designation. Your role's blend of analytical work, collaboration across teams and steady progress toward fellowship is exactly the kind of start I am working toward, and I would welcome the chance to contribute through an internship or early-career position.</p>
+      <p>My coursework in probability, statistics, calculus, linear algebra and financial mathematics has given me the technical foundation for the calculations behind product development, reserving and experience studies. I am now preparing for my first Society of Actuaries exam, and I am building my skills in Excel and Python so that I can analyse data efficiently and contribute to process improvements.</p>
+      <p>During my summer role at YellowPOS, I entered and maintained data for 100 products and checked every record for consistency. This taught me how much reliable results depend on clean data, a lesson that applies directly to analysing assumptions and investigating issues in actuarial work. In addition, four years of tutoring mathematics have strengthened my ability to explain technical ideas clearly, which would help me prepare documentation and presentations for management and other stakeholders.</p>
+      <p>I am detail-oriented, organised and eager to learn, and I value Penn Mutual's long history of helping families and businesses build a stronger financial future. Thank you for considering my application. I would be glad to discuss how I can contribute to your actuarial team.</p>
+      <p style="margin:0">Sincerely,<br><strong>Maria Kayrouz</strong></p>
+    </article>
+  </div>
+</section>
+
+<section class="band tint" id="coursework">
+  <div class="wrap">
+    <span class="tag">Sample coursework · ENL 231</span>
+    <h2>Selected work</h2>
+    <p class="lead">Assignments from my ENL 231 course on professional communication and workplace readiness. Open any card to see the full work.</p>
+    <div class="grid g3"><button type="button" class="card work" data-open="m-plan"><div class="thumb doc"><b>Long-term goal</b><span>Work internationally · financial independence</span><em>3 short-term goals · 9 steps</em></div><span class="kind">Assignment 1.8</span><h3>My Professional Development Plan</h3><p>A worksheet that breaks my long-term goal of an international career into short-term goals, steps, deadlines and resources.</p><span class="more">Open ›</span></button><button type="button" class="card work" data-open="m-obs"><div class="thumb doc"><b>Not Only Coffee</b><span>Food and Beverage · 3 employees · 1 hour</span><em>24 observations</em></div><span class="kind">Assignment 2.16</span><h3>Observing Communication in the Workplace</h3><p>A one-hour observation of how staff at a busy café communicate with each other and with customers.</p><span class="more">Open ›</span></button><button type="button" class="card work" data-open="m-deck"><div class="thumb img"><img src="media/slide-1.jpg" alt=""></div><span class="kind">Group presentation</span><h3>Stress Management &amp; Work-Life Balance</h3><p>Causes and effects of workplace stress and practical ways for employees and employers to manage it.</p><span class="more">Open ›</span></button><button type="button" class="card work" data-open="m-b5"><div class="thumb mini"><span><i style="height:78%"></i><b>C</b></span><span><i style="height:78%"></i><b>A</b></span><span><i style="height:69%"></i><b>N</b></span><span><i style="height:65%"></i><b>O</b></span><span><i style="height:58%"></i><b>E</b></span></div><span class="kind">Self-assessment</span><h3>Big Five Personality Test</h3><p>My scores on the five personality traits and what they mean for my career.</p><span class="more">Open ›</span></button><button type="button" class="card work" data-open="m-skills"><div class="thumb img"><img src="media/hard-skills.jpg" alt="" style="object-fit:contain;background:#fff"></div><span class="kind">Self-assessment</span><h3>Hard and Soft Skills Profile</h3><p>Radar charts of my hard and soft skills, and the gaps I plan to close.</p><span class="more">Open ›</span></button></div>
+  </div>
+</section>
+<dialog id="m-cert" aria-labelledby="m-cert-t"><div class="dhead"><div><span class="kind">LinkedIn Learning</span><h3 id="m-cert-t">Organizational Culture</h3></div><button type="button" class="x" aria-label="Close">×</button></div><div class="dbody"><p>Certificate of completion, October 28, 2026 (53 minutes). Top skill covered: organizational culture.</p><img src="media/cert-orgculture-1.jpg" alt="LinkedIn Learning certificate of completion: Organizational Culture, completed by Maria Kayrouz" style="width:100%;border-radius:12px;border:1px solid var(--line)"></div></dialog><dialog id="m-plan" aria-labelledby="m-plan-t"><div class="dhead"><div><span class="kind">Assignment 1.8</span><h3 id="m-plan-t">My Professional Development Plan</h3></div><button type="button" class="x" aria-label="Close">×</button></div><div class="dbody prose"><p><strong>Date:</strong> 9/26/2026</p><p><strong>Long-term goal:</strong> Build a career that gives me the opportunity to work internationally and become financially independent.</p><h4>Short term goal 1: Graduate with a high distinction</h4><div class="scroll"><table class="stack"><thead><tr><th>Steps</th><th>By when</th><th>Resources needed</th></tr></thead><tbody><tr><td>Study daily and do extra exercises.</td><td>Till graduation.</td><td>Exercises from the book.</td></tr><tr><td>Improve my mental health and confidence to be able to get an A on oral presentation.</td><td>End of semester.</td><td>Therapist.</td></tr><tr><td>Stay focused in class and during my studies.</td><td>Till graduation.</td><td>My notebook.</td></tr></tbody></table></div><h4>Short term goal 2: Complete multiple SOA exams before graduation</h4><div class="scroll"><table class="stack"><thead><tr><th>Steps</th><th>By when</th><th>Resources needed</th></tr></thead><tbody><tr><td>Pass FM exam.</td><td>This summer</td><td>MAT206 and ACS375 and extra exercises online.</td></tr><tr><td>Pass P exam.</td><td>Next summer</td><td>MAT325 and ACS300 and extra problems online.</td></tr><tr><td>Pass VEE exam and continue completing the remaining SOA requirements.</td><td>After graduation.</td><td>ECN211, ECN212, ACO201, BAF311, BAF312 and STA315.</td></tr></tbody></table></div><h4>Short term goal 3: Work on my CV and extracurricular activities</h4><div class="scroll"><table class="stack"><thead><tr><th>Steps</th><th>By when</th><th>Resources needed</th></tr></thead><tbody><tr><td>Create a clean and targeted CV.</td><td>The end of this month.</td><td>LinkedIn and CV drafts.</td></tr><tr><td>Secure multiple internships.</td><td>Before graduation.</td><td>Career center, networking events and LinkedIn.</td></tr><tr><td>Join at least one university club or actuarial club.</td><td>By the end of this year.</td><td>Club registration and time to attend meeting events.</td></tr></tbody></table></div></div></dialog><dialog id="m-obs" aria-labelledby="m-obs-t"><div class="dhead"><div><span class="kind">Assignment 2.16</span><h3 id="m-obs-t">Observing Communication in the Workplace</h3></div><button type="button" class="x" aria-label="Close">×</button></div><div class="dbody prose"><div class="scroll"><table class="stack kv"><thead><tr><th>Question</th><th>My observation</th></tr></thead><tbody><tr><td>Name</td><td>Maria Kayrouz</td></tr><tr><td>Duration of observation</td><td>1 hour</td></tr><tr><td>Company observed</td><td>Not Only Coffee</td></tr><tr><td>Employees seen</td><td>3</td></tr><tr><td>Industry</td><td>Food and Beverage</td></tr><tr><td>What the company does</td><td>They make coffee, tea, fresh juices, sandwiches, and pastries. Customers can sit inside or order takeaway.</td></tr><tr><td>Tasks observed</td><td>A cashier took orders and payments, a barista prepared coffee, a server delivered orders and cleaned tables, and another employee prepared sandwiches. Staff restocked cups and napkins between orders.</td></tr><tr><td>Skills observed</td><td>Clear communication in whatever language spoken with customers, teamwork, listening, time management, handling payments, and solving small problems politely.</td></tr><tr><td>Working hours</td><td>Starting time is 8am. Finish time is 12am. Lunch break 12–1.</td></tr><tr><td>Employee interaction</td><td>Employees spoke briefly in Lebanese Arabic to confirm orders. The cashier passed drink requests to the barista. The orders were picked up by customers; it&#x27;s a self-service café. The employees helped each other when several customers arrived together.</td></tr><tr><td>Employee satisfaction</td><td>Most employees appeared calm and friendly, although they looked busy during a short rush. Smiling and helping coworkers made it feel like a positive atmosphere, but their actual job satisfaction cannot be known from observation alone.</td></tr><tr><td>Customers</td><td>Local residents, students, workers, and people buying coffee on their way to work or university.</td></tr><tr><td>Customer service (1)</td><td>The cashier greeted customers, repeated orders to avoid mistakes, and explained which pastries were available.</td></tr><tr><td>Customer service (2)</td><td>One customer asked to change a drink from regular milk to skimmed milk. The cashier checked with the barista and answered politely. The interaction was handled without an argument.</td></tr><tr><td>Job observed (1)</td><td>Barista: prepares coffee and other drinks, keeps the coffee station clean, and coordinates with the cashier.</td></tr><tr><td>Job observed (2)</td><td>Cashier: welcomes customers, takes orders, handles payments, serves food and drinks, and answers questions.</td></tr><tr><td>Main equipment</td><td>An espresso machine, a coffee grinder, a refrigerator, a blender, a cash register, trays, and cleaning supplies. The espresso machine prepares coffee; the refrigerator keeps ingredients cool.</td></tr><tr><td>Customer service devices</td><td>A point-of-sale (POS) screen or cash register, a card payment terminal, and a phone used for takeaway or delivery orders.</td></tr><tr><td>Safety signs</td><td>A fire extinguisher and an exit sign are recommended in every workplace.</td></tr><tr><td>Safety clothing</td><td>Staff handling food wear aprons, gloves if they are making sandwiches, and closed shoes.</td></tr><tr><td>Dress code</td><td>Matching T-shirts with the café&#x27;s logo, with aprons for employees preparing or serving drinks.</td></tr><tr><td>Workplace energy</td><td>It looks like a fun and interesting place to chill, study and have a calm coffee. The main reason is the décor of the workplace and the nice attitude of the employees and staff.</td></tr><tr><td>Work experience opportunities</td><td>It offers more of a job opportunity rather than an internship, because they are hiring employees around our age. They are doing multiple events to encourage customers and new staff members to join.</td></tr><tr><td>Manager or supervisor</td><td>Not collected; I went to observe the experience and how employees communicate with customers.</td></tr></tbody></table></div></div></dialog><dialog id="m-deck" aria-labelledby="m-deck-t"><div class="dhead"><div><span class="kind">Group presentation</span><h3 id="m-deck-t">Stress Management &amp; Work-Life Balance</h3></div><button type="button" class="x" aria-label="Close">×</button></div><div class="dbody prose"><p>Group presentation by Elige Choucair, Chloe Ibrahim and Maria Kayrouz, presented to Dr. Lina Rahme. Swipe or use the arrows.</p><div class="deck" id="deck" tabindex="0"><img src="media/slide-1.jpg" alt="Slide 1" loading="lazy"><img src="media/slide-2.jpg" alt="Slide 2" loading="lazy"><img src="media/slide-3.jpg" alt="Slide 3" loading="lazy"><img src="media/slide-4.jpg" alt="Slide 4" loading="lazy"><img src="media/slide-5.jpg" alt="Slide 5" loading="lazy"><img src="media/slide-6.jpg" alt="Slide 6" loading="lazy"><img src="media/slide-7.jpg" alt="Slide 7" loading="lazy"><img src="media/slide-8.jpg" alt="Slide 8" loading="lazy"><img src="media/slide-9.jpg" alt="Slide 9" loading="lazy"></div><div class="deckbar"><button type="button" class="nb" data-d="-1" aria-label="Previous slide">‹</button><span id="dcount">1 / 9</span><button type="button" class="nb" data-d="1" aria-label="Next slide">›</button></div></div></dialog><dialog id="m-b5" aria-labelledby="m-b5-t"><div class="dhead"><div><span class="kind">Self-assessment</span><h3 id="m-b5-t">Big Five Personality Test</h3></div><button type="button" class="x" aria-label="Close">×</button></div><div class="dbody prose"><p>I took the Big Five personality test (bigfive-test.com). Each trait is scored out of 120.</p><div class="b5"><div class="b5h"><strong>Conscientiousness</strong><span>94 / 120</span></div><div class="meter"><i style="width:78.3%"></i></div><p>High: I set clear goals and pursue them with determination. Strongest facet: dutifulness (20/20).</p></div><div class="b5"><div class="b5h"><strong>Agreeableness</strong><span>93 / 120</span></div><div class="meter"><i style="width:77.5%"></i></div><p>High: I care about others&#x27; needs and cooperate easily. Top facets: altruism and sympathy (18/20).</p></div><div class="b5"><div class="b5h"><strong>Neuroticism</strong><span>83 / 120</span></div><div class="meter"><i style="width:69.2%"></i></div><p>High: I feel pressure strongly and take things to heart.</p></div><div class="b5"><div class="b5h"><strong>Openness to experience</strong><span>78 / 120</span></div><div class="meter"><i style="width:65.0%"></i></div><p>High: I&#x27;m curious and enjoy ideas. Top facets: emotionality (18) and intellect (17).</p></div><div class="b5"><div class="b5h"><strong>Extraversion</strong><span>70 / 120</span></div><div class="meter"><i style="width:58.3%"></i></div><p>On the reserved side: I prefer small groups and recharge with quiet time.</p></div>
+<h4>What it means for my career</h4>
+<p>My highest scores, conscientiousness and agreeableness, fit actuarial work well: the job rewards reliability, careful follow-through and cooperation with accounting, finance and operations teams. My high openness, especially intellect, matches my enjoyment of mathematics and problem-solving.</p>
+<p>The results also show where I need to grow. I feel stress strongly, which is one reason our group chose stress management for our presentation: time management, clear boundaries and regular breaks are habits I'm actively building, especially for exam season. And because I'm naturally reserved, I'm working on my confidence in oral presentations, which is one of the goals in my development plan.</p></div></dialog><dialog id="m-skills" aria-labelledby="m-skills-t"><div class="dhead"><div><span class="kind">Self-assessment</span><h3 id="m-skills-t">Hard and Soft Skills Profile</h3></div><button type="button" class="x" aria-label="Close">×</button></div><div class="dbody prose"><p>A skills profile mapping my hard and soft skills. It shows my strongest areas and the ones I still need to build.</p>
+<div class="two"><img src="media/hard-skills.jpg" alt="Radar chart of hard skills: strongest in finance, then reinsurance, actuarial science, underwriting and statistics"><img src="media/soft-skills.jpg" alt="Radar chart of soft skills: strongest in communications, management and mathematics"></div>
+<h4>What I take from it</h4>
+<p>My strongest hard skills are finance, reinsurance, actuarial science, underwriting and statistics, the core of my degree. My strongest soft skills are communication, management and mathematics. Lower areas such as Power BI, IFRS, solvency and risk management are exactly the professional tools I plan to learn through my VEE courses, exams and internships.</p></div></dialog>
+
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's connect</h2>
+    <p class="lead">I'm open to internship opportunities in actuarial, insurance and financial analysis roles.</p>
+    <div class="cgrid">
+      <a class="cl" href="mailto:maria.kayrouz2007@gmail.com"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></div><div><small>Email</small><span>maria.kayrouz2007@gmail.com</span></div></a>
+      <a class="cl" href="tel:+96170063883"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><div><small>Phone</small><span>+961 70 063 883</span></div></a>
+      <a class="cl" href="https://www.linkedin.com/in/mariakayrouz/" target="_blank" rel="noopener"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5M3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4z"/></svg></div><div><small>LinkedIn</small><span>linkedin.com/in/mariakayrouz</span></div></a>
+      <div class="cl"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div><div><small>Location</small><span>Keserwan, Lebanon</span></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Maria Kayrouz · Actuarial Science, Notre Dame University – Louaize</div></footer>
+
+<script>
+{
+  const W=560,base=470,top=60,x0=30,x1=530,mu=250,sd=78;
+  const f=x=>Math.exp(-((x-mu)**2)/(2*sd*sd));
+  const pts=[];for(let x=x0;x<=x1;x+=4)pts.push([x,base-(base-top)*f(x)]);
+  const d=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1].toFixed(1)).join(' ');
+  document.getElementById('line').setAttribute('d',d);
+  document.getElementById('curve').setAttribute('d',d+` L${x1} ${base} L${x0} ${base} Z`);
+  const q=mu+1.645*sd,tp=pts.filter(p=>p[0]>=q);
+  document.getElementById('tailp').setAttribute('d','M'+q+' '+base+' '+tp.map(p=>'L'+p[0]+' '+p[1].toFixed(1)).join(' ')+` L${x1} ${base} Z`);
+  const v=document.getElementById('var');v.setAttribute('x1',q);v.setAttribute('x2',q);v.setAttribute('y1',base);v.setAttribute('y2',340);
+  const t=document.getElementById('varl');t.setAttribute('x',q+12);t.setAttribute('y',352);t.setAttribute('text-anchor','start');
+}
+
+{
+  const open=id=>{const d=document.getElementById(id);if(!d)return;if(d.showModal)d.showModal();else d.setAttribute('open','')};
+  document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.open)));
+  document.querySelectorAll('dialog').forEach(d=>{
+    d.querySelector('.x').addEventListener('click',()=>d.close());
+    d.addEventListener('click',e=>{if(e.target===d)d.close()});
+  });
+  const deck=document.getElementById('deck'),cnt=document.getElementById('dcount');
+  if(deck){
+    const n=deck.children.length,idx=()=>Math.round(deck.scrollLeft/(deck.clientWidth+12));
+    const go=k=>{const i=Math.max(0,Math.min(n-1,idx()+k));deck.scrollTo({left:i*(deck.clientWidth+12),behavior:'smooth'})};
+    document.querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.d)));
+    deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+    deck.addEventListener('scroll',()=>{cnt.textContent=(Math.round(deck.scrollLeft/(deck.clientWidth+12))+1)+' / '+n},{passive:true});
+  }
+}
+
+{
+  const v=document.getElementById('vr'),c=document.getElementById('vcover');
+  if(v&&c)c.addEventListener('click',()=>{c.hidden=true;const p=v.play();if(p&&p.catch)p.catch(()=>{})});
+}
+</script>
+</body>
+</html>
