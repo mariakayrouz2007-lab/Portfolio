@@ -151,32 +151,31 @@ dialog::backdrop{background:#2f244266;backdrop-filter:blur(4px)}
 .sup{margin:0 0 8px;padding:18px 22px;border-radius:16px;background:var(--tint);border:1px solid var(--line)}.sup p{font-size:17px;margin:0 0 8px}.sup cite{font-style:normal;font-weight:600;color:var(--deep);font-size:15px}
 
 /* intro */
-#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--hero);transition:opacity .9s ease,visibility .9s;padding:24px;overflow:hidden}
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#120d18;color:#f3eaf8;transition:opacity .9s ease,visibility .9s;padding:24px;overflow:hidden}
 #intro.out{opacity:0;visibility:hidden;pointer-events:none}
-#intro::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:light-dark(#ffc6df,#6b2f5a);filter:blur(80px);opacity:.5;top:-160px;left:-120px}
-#intro::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:light-dark(#d9c8ff,#3d2f78);filter:blur(80px);opacity:.55;bottom:-180px;right:-100px}
 .ibox{position:relative;z-index:1;width:min(640px,100%);text-align:center}
 .icurve{width:100%;height:auto;display:block;overflow:visible}
-.iax{stroke:light-dark(#cdb8e8,#5b4680);stroke-width:2}
-.iline{fill:none;stroke:var(--deep);stroke-width:4;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.6s .2s ease-in-out forwards}
-.ifill{fill:light-dark(#d9c4f5,#4a3870);opacity:0;animation:fade .8s 1.3s forwards}
+.iax{stroke:#3a2d48;stroke-width:2}
+.iline{fill:none;stroke:#d7b8ff;stroke-width:4;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.6s .2s ease-in-out forwards;filter:drop-shadow(0 0 10px #b98cff66)}
+.ifill{fill:#6b4fa0;opacity:0;animation:fade .8s 1.3s forwards}
 .itail{fill:#f28dbd;opacity:0;animation:fade .6s 1.7s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-@keyframes fade{to{opacity:.85}}
-.iform{font:600 clamp(18px,3vw,24px) Inter,sans-serif;color:var(--soft);margin-top:10px;opacity:0;animation:up .6s 1s forwards}
-.iform span:first-child{font-style:italic;font-family:Georgia,serif;color:var(--deep);font-size:1.15em}
+@keyframes fade{to{opacity:.6}}
+.iform{font:600 clamp(18px,3vw,24px) Inter,sans-serif;color:#b9abc9;margin-top:10px;opacity:0;animation:up .6s 1s forwards}
+.iform span:first-child{font-style:italic;font-family:Georgia,serif;color:#d7b8ff;font-size:1.15em}
 .iform .iv{font-style:italic}
-.iform b{color:var(--acc);font-variant-numeric:tabular-nums;display:inline-block;min-width:3.2ch;text-align:left}
-.iname{font:800 clamp(44px,9vw,88px)/1.05 Archivo,Inter,sans-serif;color:var(--ink);letter-spacing:-.02em;margin-top:18px;opacity:0;transform:translateY(20px) scale(.96);animation:pop .9s 2.5s cubic-bezier(.2,.8,.2,1) forwards}
-.isub{font-size:clamp(15px,2vw,18px);color:var(--deep);font-weight:600;margin-top:10px;opacity:0;animation:up .7s 2.9s forwards}
-.iscroll{margin-top:34px;font-size:14px;color:var(--soft);opacity:0;animation:up .7s 3.3s forwards}
+.iform b{color:#f7a8cc;font-variant-numeric:tabular-nums;display:inline-block;min-width:3.2ch;text-align:left}
+.iname{font:800 clamp(44px,9vw,88px)/1.05 Archivo,Inter,sans-serif;color:#fff;letter-spacing:-.02em;margin-top:18px;opacity:0;transform:translateY(20px) scale(.96);animation:pop .9s 2.5s cubic-bezier(.2,.8,.2,1) forwards}
+.isub{font-size:clamp(15px,2vw,18px);color:#d7b8ff;font-weight:600;margin-top:10px;opacity:0;animation:up .7s 2.9s forwards}
+.iscroll{margin-top:34px;font-size:14px;color:#8f81a3;opacity:0;animation:up .7s 3.3s forwards}
 .iscroll span{display:inline-block;animation:bob 1.4s 3.5s ease-in-out infinite}
 @keyframes pop{to{opacity:1;transform:none}}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes bob{50%{transform:translateY(5px)}}
-.skip{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;z-index:2;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--soft);font:600 14px Inter,sans-serif;cursor:pointer}
+.skip{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;z-index:2;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #3a2d48;background:#1e1628;color:#b9abc9;font:600 14px Inter,sans-serif;cursor:pointer}
 .skip:focus-visible{outline:3px solid var(--acc)}
 body.locked{overflow:hidden}
+body.locked>*:not(#intro){visibility:hidden}
 .cvbtns{display:flex;flex-wrap:wrap;gap:12px;margin:-6px 0 26px}
 
 /* contact */
@@ -189,7 +188,7 @@ footer{background:var(--tint);color:var(--soft);font-size:14px;padding:22px max(
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
-<body>
+<body class="locked">
 
 <div id="intro" aria-hidden="true">
   <button type="button" class="skip" id="skip">Skip intro</button>
