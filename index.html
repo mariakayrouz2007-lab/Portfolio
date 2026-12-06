@@ -612,8 +612,7 @@ footer{background:var(--tint);color:var(--soft);font-size:14px;padding:22px max(
     intro.addEventListener('touchmove',done,{passive:true});
     addEventListener('keydown',e=>{if(!intro.classList.contains('out')&&['ArrowDown','PageDown',' ','Enter','Escape'].includes(e.key))done()});
     document.querySelector('.logo').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0});play()});
-    let seen=false;try{seen=localStorage.getItem('mk-intro-seen')==='1'}catch(e){}
-    if(seen){intro.classList.add('out');document.body.classList.remove('locked')}else{play();try{localStorage.setItem('mk-intro-seen','1')}catch(e){}}
+    play();
   }
 }
 
