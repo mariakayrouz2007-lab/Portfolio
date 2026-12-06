@@ -307,6 +307,13 @@ nav.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .mshint{color:var(--deep);margin-right:auto}
 dialog.msdlg{width:min(520px,calc(100vw - 24px))}
 @media(max-width:900px){.ms{display:block;padding:2px 0}.msbtn{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px;text-align:left;align-items:center;padding:6px 8px}.msbtn .msdot{grid-row:1/5;margin:0}.msbtn .mswhen,.msbtn strong,.msbtn .mssub,.msbtn .msmore{grid-column:2}.msmore{margin-top:0}}
+.doccard{cursor:default}
+.doccard:hover{transform:none}
+.docbtns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.docbtns .abtn{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14.5px;text-decoration:none;margin-top:0}
+.docbtns .abtn.ghost{background:transparent;color:var(--deep);box-shadow:inset 0 0 0 1.5px var(--deep)}
+.docbtns .abtn:hover,.docbtns .abtn:focus-visible{filter:brightness(1.08);outline:none;box-shadow:0 0 0 3px var(--acc)}
+.docbtns .abtn.ghost:hover,.docbtns .abtn.ghost:focus-visible{box-shadow:inset 0 0 0 1.5px var(--deep),0 0 0 3px var(--acc)}
 /* contact */
 .contact{background:var(--hero)}
 .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px}
@@ -432,8 +439,8 @@ footer{background:var(--tint);color:var(--soft);font-size:14px;padding:22px max(
 
     <div class="subh"><span>C</span><h3>Application Documents</h3></div>
     <div class="grid g3">
-      <button type="button" class="card acard" data-open="m-letter"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><span class="kind">Sample cover letter</span><h3>Cover Letter</h3><p>Written for Penn Mutual's remote Actuarial Analyst opening, explaining what I can bring as a student working toward the FSA.</p><span class="abtn">View Cover Letter ›</span></button>
-      <button type="button" class="card acard" data-open="m-cv"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="kind">Curriculum vitae</span><h3>CV (PDF)</h3><p>My one-page CV with my education, experience, skills, certifications and languages.</p><span class="abtn">View CV ›</span></button>
+      <div class="card acard doccard"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><span class="kind">Sample cover letter</span><h3>Cover Letter</h3><p>Written for Penn Mutual's remote Actuarial Analyst opening, explaining what I can bring as a student working toward the FSA.</p><div class="docbtns"><button type="button" class="abtn" data-open="m-letter">View Cover Letter ›</button><a class="abtn ghost" href="media/Maria-Kayrouz-Cover-Letter.pdf" download="Maria-Kayrouz-Cover-Letter.pdf" target="_blank" rel="noopener">Download PDF</a></div></div>
+      <div class="card acard doccard"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="kind">Curriculum vitae</span><h3>CV (PDF)</h3><p>My one-page CV with my education, experience, skills, certifications and languages.</p><div class="docbtns"><button type="button" class="abtn" data-open="m-cv">View CV ›</button><a class="abtn ghost" href="media/Maria-Kayrouz-CV.pdf" download="Maria-Kayrouz-CV.pdf" target="_blank" rel="noopener">Download PDF</a></div></div>
     </div>
   </div>
 </section>
