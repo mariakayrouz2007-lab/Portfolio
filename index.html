@@ -44,7 +44,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
 .logo{font:800 18px Archivo,sans-serif;text-decoration:none;flex:none;color:var(--ink)}
 .logo b{color:var(--acc)}
 .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
-.links a{flex:none;text-decoration:none;font-size:14px;font-weight:500;padding:10px 12px;border-radius:999px;color:var(--soft);min-height:44px;display:flex;align-items:center;transition:background .2s,color .2s}
+.links a{flex:none;text-decoration:none;font-size:14px;font-weight:500;padding:10px 8px;border-radius:999px;color:var(--soft);min-height:44px;display:flex;align-items:center;transition:background .2s,color .2s}
 .links a:hover,.links a:focus-visible{background:var(--tint);color:var(--deep);outline:none}
 /* hero */
 .hero{background:var(--hero);padding:clamp(40px,7vw,96px) max(5vw,16px) clamp(40px,6vw,80px);overflow:hidden;position:relative}
@@ -193,13 +193,22 @@ body.locked>*:not(#intro){visibility:hidden}
 nav.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 nav.open .menu-btn span:nth-child(2){opacity:0}
 nav.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-@media(max-width:1100px){
+@media(max-width:1279px){
   nav .wrap{position:relative}
   .menu-btn{display:flex}
   .links{display:none;position:absolute;top:calc(100% + 8px);right:0;width:min(280px,calc(100vw - 32px));flex-direction:column;gap:2px;padding:8px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 48px -20px #8a5cc288;max-height:calc(100dvh - 90px);overflow-y:auto}
   nav.open .links{display:flex}
   .links a{border-radius:12px;padding:10px 14px;font-size:15.5px;color:var(--ink)}
 }
+.cr{display:grid;gap:22px;margin-top:26px}
+.crmain{position:relative;padding:clamp(22px,4vw,36px) clamp(22px,4vw,40px);border-radius:24px;background:var(--hero);border:1px solid var(--line);max-width:none}
+.crmain::before{content:"\201C";position:absolute;top:-18px;left:18px;font:800 96px/1 Georgia,serif;color:var(--acc);opacity:.35}
+.crmain p{font-size:17px;max-width:75ch;position:relative}.crmain p:last-child{margin:0}
+.crgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.crgrid h3{margin-bottom:10px}
+.crchips{display:flex;flex-wrap:wrap;gap:8px}
+.crchips span{font-size:14px;font-weight:600;color:var(--deep);background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+@media(max-width:760px){.crgrid{grid-template-columns:minmax(0,1fr)}}
 /* contact */
 .contact{background:var(--hero)}
 .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px}
@@ -233,7 +242,7 @@ footer{background:var(--tint);color:var(--soft);font-size:14px;padding:22px max(
     <a class="logo" href="#home">M<b>K</b> <span>Maria Kayrouz</span></a>
     <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     <div class="links" id="navLinks">
-      <a href="#about">About</a><a href="#video">Video resume</a><a href="#cv">CV</a><a href="#skills">Skills</a><a href="#reflection">Reflection</a><a href="#plan">Development plan</a><a href="#letter">Cover letter</a><a href="#coursework">Coursework</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#video">Video resume</a><a href="#cv">CV</a><a href="#skills">Skills</a><a href="#reflection">Reflection</a><a href="#plan">Development plan</a><a href="#letter">Cover letter</a><a href="#coursework">Coursework</a><a href="#course-reflection">Course reflection</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
     </div>
   </div>
 </nav>
@@ -425,7 +434,25 @@ footer{background:var(--tint);color:var(--soft);font-size:14px;padding:22px max(
   </div>
 </section>
 
-<section class="band" id="projects">
+<section class="band" id="course-reflection">
+  <div class="wrap">
+    <span class="tag">ENL 231</span>
+    <h2>Course reflection</h2>
+    <div class="cr">
+      <div class="crmain">
+        <p>ENL 231 was the first course that asked me to look at myself as a future professional, not only as a student. Instead of solving equations, I had to plan my career, observe real workplaces, talk to a professional about her job and present my ideas to others. At the start, writing about myself and speaking in front of the class felt uncomfortable, because I am naturally more reserved. Step by step, each assignment made me more confident and gave me a clearer picture of where I am going.</p>
+        <p>Writing my Professional Development Plan turned a vague dream into concrete steps: Exam FM, then Exam P, internships and an international career. Observing staff at Not Only Coffee and job shadowing a mathematics coordinator at Antonine International School showed me how communication works in real jobs, and confirmed that I want to use mathematics in analytical work rather than in teaching.</p>
+      </div>
+      <div class="crgrid">
+        <div class="card"><h3>Communication work</h3><p>Our group presentation on stress management and work-life balance pushed me to organise ideas clearly, share the work with my teammates and speak with confidence. Recording my video resume taught me to introduce myself in about a minute, and writing my cover letter taught me to match my skills to what an employer is looking for. If I could redo one presentation, I would slow down, pause more for questions and rely less on my notes.</p></div>
+        <div class="card"><h3>What I'm taking forward</h3><p>This course taught me that strong technical skills are not enough on their own: an actuary also has to explain results clearly, listen carefully and work well with a team. I am leaving ENL 231 with a polished CV, a portfolio, a development plan I believe in, and more confidence in my voice. I will keep building on all of them as I prepare for my exams and my first internship.</p></div>
+      </div>
+      <div class="crchips"><span>Development plan</span><span>Workplace observation</span><span>Job shadowing</span><span>Group presentation</span><span>Video resume</span><span>Cover letter</span><span>Portfolio</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="projects">
   <div class="wrap">
     <span class="tag">Projects</span>
     <h2>Projects</h2>
