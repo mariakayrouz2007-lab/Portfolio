@@ -330,8 +330,8 @@ footer{background:var(--tint);color:var(--soft);font-size:14px;padding:22px max(
         <path id="curve" fill="url(#area)"/>
         <path id="tailp" fill="url(#tail)"/>
         <path id="line" class="cv-line" fill="none" stroke-width="3"/>
-        <line id="var" stroke="#e776ac" stroke-width="2" stroke-dasharray="6 6"/>
-        <text id="varl" class="lbl" font-family="Inter" font-size="15" font-weight="600">Actuarial Science</text>
+        <line id="var" stroke="#e776ac" stroke-linecap="butt" stroke-width="2" stroke-dasharray="6 6"/>
+        <text id="varl" class="lbl" font-family="Inter" font-size="15" font-weight="600">Aspiring Actuarial Analyst</text>
         <g transform="translate(262 175)">
           <circle r="138" class="ring"/>
           <circle r="125" class="disc" stroke-width="4"/>
@@ -510,9 +510,11 @@ footer{background:var(--tint);color:var(--soft);font-size:14px;padding:22px max(
   document.getElementById('line').setAttribute('d',d);
   document.getElementById('curve').setAttribute('d',d+` L${x1} ${base} L${x0} ${base} Z`);
   const q=mu+1.645*sd,tp=pts.filter(p=>p[0]>=q);
-  document.getElementById('tailp').setAttribute('d','M'+q+' '+base+' '+tp.map(p=>'L'+p[0]+' '+p[1].toFixed(1)).join(' ')+` L${x1} ${base} Z`);
-  const v=document.getElementById('var');v.setAttribute('x1',q);v.setAttribute('x2',q);v.setAttribute('y1',base);v.setAttribute('y2',340);
-  const t=document.getElementById('varl');t.setAttribute('x',q+12);t.setAttribute('y',352);t.setAttribute('text-anchor','start');
+  const yq=base-(base-top)*f(q);
+  document.getElementById('tailp').setAttribute('d','M'+q+' '+base+' L'+q+' '+yq.toFixed(1)+' '+tp.map(p=>'L'+p[0]+' '+p[1].toFixed(1)).join(' ')+` L${x1} ${base} Z`);
+  const v=document.getElementById('var');v.setAttribute('x1',q);v.setAttribute('x2',q);v.setAttribute('y1',base);v.setAttribute('y2',(yq-30).toFixed(1));
+  const t=document.getElementById('varl');t.setAttribute('x',q+12);t.setAttribute('y',yq-22);t.setAttribute('text-anchor','start');
+  t.innerHTML='<tspan x="'+(q+12)+'">Aspiring</tspan><tspan x="'+(q+12)+'" dy="19">Actuarial Analyst</tspan>';
 }
 
 {
